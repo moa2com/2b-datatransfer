@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🚀 TO-B Data Express
+# 🚀 TO-B DataTransfer
 
 ### 📦 Secure, Instant, Anonymous Data Transfer Tool
 
@@ -135,7 +135,7 @@ This project is proprietary software. All rights reserved.
 [![License](https://img.shields.io/badge/License-Proprietary-blue?style=flat-square)](LICENSE)
 [![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://sqlite.org)
 
-[English](#-to-b-data-express) | **中文**
+[English](#-to-b-datatransfer) | **中文**
 
 </div>
 
