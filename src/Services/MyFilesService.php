@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Repositories\TransferRepository;
+use App\Storage\StorageFactory;
 use App\Utils\FileHelper;
 use Exception;
 
@@ -13,7 +14,8 @@ use Exception;
 class MyFilesService
 {
     public function __construct(
-        private TransferRepository $repository
+        private TransferRepository $repository,
+        private StorageFactory $storageFactory
     ) {}
 
     /**
@@ -70,10 +72,15 @@ class MyFilesService
             } else {
                 $item['filename'] = $transfer['filename'];
                 
-                // Read text content from file
+                // Read text content using storage adapter
                 $textContent = '';
-                if (!empty($transfer['filepath']) && file_exists($transfer['filepath'])) {
-                    $textContent = file_get_contents($transfer['filepath']);
+                if (!empty($transfer['filepath'])) {
+                    $storageName = $transfer['storage'] ?? 'local';
+                    $storage = $this->storageFactory->driver($storageName);
+                    $content = $storage->get($transfer['filepath']);
+                    if ($content !== null) {
+                        $textContent = $content;
+                    }
                 }
 
                 // Return full text content (important: needed for frontend detail page)

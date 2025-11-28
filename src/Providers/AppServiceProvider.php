@@ -79,7 +79,10 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $this->app->singleton(MyFilesService::class, function ($app) {
-            return new MyFilesService($app->make(TransferRepository::class));
+            return new MyFilesService(
+                $app->make(TransferRepository::class),
+                $app->make(StorageFactory::class)
+            );
         });
 
         $this->app->singleton(CleanupService::class, function ($app) {
