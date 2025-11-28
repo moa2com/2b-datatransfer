@@ -25,10 +25,10 @@
 <body>
 
     <header class="navbar">
-        <div class="logo">TO-B<span data-i18n="site.subtitle">Data Express</span></div>
+        <div class="logo"><span class="logo-prefix">TO-B</span><span class="logo-main" data-i18n="site.subtitle">Data Express</span></div>
         <div class="nav-right">
             <div id="langSwitcher" class="lang-switcher">
-                <button data-lang="zh-CN" class="lang-btn" onclick="I18n.setLanguage('zh-CN')">CN</button>
+                <button data-lang="zh-CN" class="lang-btn" onclick="I18n.setLanguage('zh-CN')">中文</button>
                 <button data-lang="en" class="lang-btn" onclick="I18n.setLanguage('en')">EN</button>
             </div>
             <div class="user-id-display" id="userIdDisplay" onclick="showIdSwitchModal()">

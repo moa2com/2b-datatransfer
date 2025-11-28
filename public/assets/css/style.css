@@ -62,10 +62,15 @@ body {
     letter-spacing: -0.5px;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 0;
 }
 
-.logo span {
+.logo-prefix {
+    color: var(--text-main);
+    margin-right: 6px;
+}
+
+.logo-main {
     color: var(--primary-color);
 }
 
@@ -1896,6 +1901,11 @@ input:checked+.slider:hover {
         /* Space for bottom nav */
         display: block;
         /* Override grid */
+    }
+
+    /* Hide logo prefix on mobile for English version */
+    html[lang="en"] .logo-prefix {
+        display: none;
     }
 
     .panel {

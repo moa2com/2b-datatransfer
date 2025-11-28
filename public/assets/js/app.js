@@ -22,7 +22,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     updateUnlimitedInputs();
     
     // Update "unlimited" values on language change
-    window.addEventListener('languageChanged', updateUnlimitedInputs);
+    window.addEventListener('languageChanged', () => {
+        updateUnlimitedInputs();
+        // Recreate file details modal with new language
+        const existingModal = document.getElementById('fileDetailsModal');
+        if (existingModal) {
+            existingModal.remove();
+        }
+    });
     
     initializeUserId(); // Initialize user ID
     const urlParams = new URLSearchParams(window.location.search);
@@ -342,17 +349,17 @@ function showRetrieveResult(data) {
                     <span class="text-file-icon">📄</span>
                     <span class="text-file-name">${escapeHtml(fileName)}</span>
                     <span class="sender-id-compact">
-                        <span class="sender-label">${I18n.t('file.from')}</span>
+                        <span class="sender-label" data-i18n="file.from">${I18n.t('file.from')}</span>
                         <span class="sender-value">${escapeHtml(data.user_id || 'Unknown')}</span>
                     </span>
                 </div>
                 <div class="text-preview-wrapper">
                     <div class="text-preview">${escapeHtml(data.text_content)}</div>
-                    <button class="text-preview-copy-btn" onclick="copyTextFromCard('${cardId}')">📋 ${I18n.t('file.copy')}</button>
+                    <button class="text-preview-copy-btn" onclick="copyTextFromCard('${cardId}')">📋 <span data-i18n="file.copy">${I18n.t('file.copy')}</span></button>
                 </div>
                 <div class="meta-info">
-                    <span>📅 ${I18n.t('file.expires')}: ${escapeHtml(data.expire_time)}</span>
-                    <span>👁️ ${data.download_count + 1} ${I18n.t('file.viewCount')}</span>
+                    <span>📅 <span data-i18n="file.expires">${I18n.t('file.expires')}</span>: ${escapeHtml(data.expire_time)}</span>
+                    <span>👁️ ${data.download_count + 1} <span data-i18n="file.viewCount">${I18n.t('file.viewCount')}</span></span>
                 </div>
             </div>
         `;
@@ -378,16 +385,16 @@ function showRetrieveResult(data) {
                 <div class="file-name-row">
                     <h3 class="file-title" title="${escapeHtml(fullName)}">${escapeHtml(displayName)}</h3>
                     <span class="sender-id-compact">
-                        <span class="sender-label">${I18n.t('file.from')}</span>
+                        <span class="sender-label" data-i18n="file.from">${I18n.t('file.from')}</span>
                         <span class="sender-value">${escapeHtml(data.user_id || 'Unknown')}</span>
                     </span>
                 </div>
                 <p class="file-meta">${escapeHtml(data.file_size)}</p>
                 <div class="meta-tags">
-                    <span class="tag">📅 ${I18n.t('file.expires')}: ${escapeHtml(data.expire_time)}</span>
-                    <span class="tag">📥 ${data.download_count + 1} ${I18n.t('file.downloads')}</span>
+                    <span class="tag">📅 <span data-i18n="file.expires">${I18n.t('file.expires')}</span>: ${escapeHtml(data.expire_time)}</span>
+                    <span class="tag">📥 ${data.download_count + 1} <span data-i18n="file.downloads">${I18n.t('file.downloads')}</span></span>
                 </div>
-                <button class="btn-success full-width" onclick="downloadFileFromCard('${cardId}')">Download Now</button>
+                <button class="btn-success full-width" onclick="downloadFileFromCard('${cardId}')" data-i18n="retrieve.download">${I18n.t('retrieve.download') || 'Download Now'}</button>
             </div>
         `;
     }
@@ -815,7 +822,7 @@ function createFileDetailsModal() {
     <div id="fileDetailsModal" class="modal-overlay hidden" onclick="if(event.target === this) this.classList.add('hidden')">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 id="modalDetailsTitle">${I18n.t('file.details')}</h3>
+                <h3 id="modalDetailsTitle" data-i18n="file.details">${I18n.t('file.details')}</h3>
                 <button class="close-btn" onclick="document.getElementById('fileDetailsModal').classList.add('hidden')">\u2715</button>
             </div>
             <div class="modal-body">
@@ -831,34 +838,34 @@ function createFileDetailsModal() {
                 <!-- Text content area -->
                 <div id="modalFileContentArea" class="file-text-content-box hidden">
                     <div id="modalFileTextContent"></div>
-                    <button id="modalBtnCopyText" class="btn-copy-text" title="${I18n.t('file.copy')}">\ud83d\udccb ${I18n.t('file.copy')}</button>
+                    <button id="modalBtnCopyText" class="btn-copy-text" title="${I18n.t('file.copy')}">\ud83d\udccb <span data-i18n="file.copy">${I18n.t('file.copy')}</span></button>
                 </div>
                 
                 <div class="qr-section">
                     <div id="modalFileQR" class="qr-code-container"></div>
                     <div class="code-display" onclick="copyPickupCode()" style="cursor: pointer;" title="${I18n.t('file.pickupCode')}">
-                        <span id="modalCodeLabel">${I18n.t('file.pickupCode')}</span> <span id="modalFileCode" class="highlight-code"></span>
+                        <span id="modalCodeLabel" data-i18n="file.pickupCode">${I18n.t('file.pickupCode')}</span> <span id="modalFileCode" class="highlight-code"></span>
                     </div>
                 </div>
                 
                 <div class="details-grid">
                     <div class="detail-item">
-                        <span class="label" id="modalLabelCreated">${I18n.t('file.createdAt')}</span>
+                        <span class="label" id="modalLabelCreated" data-i18n="file.createdAt">${I18n.t('file.createdAt')}</span>
                         <span class="value" id="modalFileCreated"></span>
                     </div>
                     <div class="detail-item">
-                        <span class="label" id="modalLabelExpires">${I18n.t('file.expiresIn')}</span>
+                        <span class="label" id="modalLabelExpires" data-i18n="file.expiresIn">${I18n.t('file.expiresIn')}</span>
                         <span class="value" id="modalFileRemaining"></span>
                     </div>
                     <div class="detail-item">
-                        <span class="label" id="modalLabelDownloads">${I18n.t('file.downloads')}</span>
+                        <span class="label" id="modalLabelDownloads" data-i18n="file.downloads">${I18n.t('file.downloads')}</span>
                         <span class="value" id="modalFileDownloads"></span>
                     </div>
                 </div>
                 
                 <div class="modal-actions">
-                    <button class="btn-primary" id="modalBtnCopyLink">${I18n.t('file.copyShareLink')}</button>
-                    <button class="btn-danger-outline" id="modalBtnDelete">${I18n.t('file.deleteFile')}</button>
+                    <button class="btn-primary" id="modalBtnCopyLink" data-i18n="file.copyShareLink">${I18n.t('file.copyShareLink')}</button>
+                    <button class="btn-danger-outline" id="modalBtnDelete" data-i18n="file.deleteFile">${I18n.t('file.deleteFile')}</button>
                 </div>
             </div>
         </div>

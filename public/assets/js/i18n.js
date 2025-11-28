@@ -20,31 +20,21 @@ const I18n = (function() {
     let isLoaded = false;
 
     /**
-     * Detect if user is in mainland China
+     * Detect if user prefers Chinese language
      */
-    function isChinaMainland() {
-        // 1. Check browser language settings
-        const browserLang = navigator.language || navigator.userLanguage || '';
+    function isChineseUser() {
+        // 1. Check browser primary language
+        const browserLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
         
-        // If browser language is Simplified Chinese
-        if (browserLang.startsWith('zh-CN') || browserLang === 'zh-Hans') {
+        // Any Chinese language (zh, zh-CN, zh-TW, zh-Hans, zh-Hant, etc.)
+        if (browserLang.startsWith('zh')) {
             return true;
         }
         
-        // 2. Check navigator.languages
+        // 2. Check navigator.languages list
         const languages = navigator.languages || [];
         for (const lang of languages) {
-            if (CHINA_REGIONS.some(region => lang.includes(region) || lang === 'zh-CN')) {
-                return true;
-            }
-        }
-        
-        // 3. Check timezone (China Standard Time UTC+8)
-        const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-        if (timezone === 'Asia/Shanghai' || timezone === 'Asia/Chongqing' || 
-            timezone === 'Asia/Harbin' || timezone === 'Asia/Urumqi') {
-            // Timezone matches but need language confirmation
-            if (browserLang.startsWith('zh')) {
+            if (lang.toLowerCase().startsWith('zh')) {
                 return true;
             }
         }
@@ -62,8 +52,8 @@ const I18n = (function() {
             return savedLang;
         }
         
-        // 2. Auto-detect based on region
-        return isChinaMainland() ? 'zh-CN' : 'en';
+        // 2. Auto-detect based on browser language
+        return isChineseUser() ? 'zh-CN' : 'en';
     }
 
     /**

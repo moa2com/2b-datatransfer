@@ -1,8 +1,8 @@
 {
     "site": {
-        "title": "TO-B Data Express",
-        "subtitle": "Data Express",
-        "footer": "TO-B Data Express. ALL RIGHTS RESERVED."
+        "title": "TO-B DataTransfer",
+        "subtitle": "DataTransfer",
+        "footer": "TO-B DataTransfer. ALL RIGHTS RESERVED."
     },
     "nav": {
         "retrieve": "Receive",
@@ -10,7 +10,7 @@
         "my": "My Files"
     },
     "user": {
-        "label": "User ID:",
+        "label": "ID:",
         "manage": "User ID Management",
         "current": "Current ID",
         "setPassword": "Set Password",
@@ -23,7 +23,8 @@
     "retrieve": {
         "title": "📥 Receive",
         "subtitle": "Enter pickup code or scan QR code",
-        "inputPlaceholder": "Enter 6-digit code"
+        "inputPlaceholder": "Enter 6-digit code",
+        "download": "Download Now"
     },
     "send": {
         "title": "Quick Send",
