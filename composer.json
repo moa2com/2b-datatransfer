@@ -1,0 +1,26 @@
+{
+    "name": "moa2com/2b-datatransfer",
+    "description": "TO-B Data Express - Secure, Instant, Anonymous Data Transfer Tool",
+    "type": "project",
+    "keywords": [
+        "file-transfer",
+        "text-sharing",
+        "data-transfer"
+    ],
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.0",
+        "ext-pdo": "*",
+        "ext-sqlite3": "*",
+        "ext-curl": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

@@ -1,0 +1,51 @@
+# Dependencies
+vendor/
+node_modules/
+
+# Composer
+composer.phar
+composer-setup.php
+
+# Storage
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/database/*.db
+storage/database/*.db-*
+!storage/database/.gitkeep
+storage/logs/*.log
+!storage/logs/.gitkeep
+
+# Backup
+backup/*
+!backup/.gitkeep
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Build
+build/
+dist/
+
+# Environment
+.env
+.env.local
